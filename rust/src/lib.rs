@@ -498,7 +498,8 @@ pub fn pinned_request(
     token: Option<&str>,
 ) -> Result<(u16, Vec<u8>, String), Error> {
     let io = |e: std::io::Error| Error(e.to_string());
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    // X25519MLKEM768 first: hybrid post-quantum TLS (prefer-post-quantum feature).
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let verifier = Arc::new(PinVerifier {
         allowed: pins.cloned(),
         seen: Mutex::new(None),
